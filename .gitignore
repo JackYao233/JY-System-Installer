@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+
+# C++ / CLion
+native/cmake-build-*/
+native/build*/
+native/*.exe
+native/.idea/
+
+# Third-party reference package (analysis only, not redistributed)
+WinNTSetup_v542_x64.rar
+
+# Built test bundles
+dist/
+
+# Auto-built test VM, seed ISO, shared folder and generated secrets
+vm/
+
+# Never commit images, virtual disks or machine-specific notes
+*.iso
+*.wim
+*.esd
+*.swm
+*.vmdk
+secrets.json
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Illustrator source: its metadata names the author and local folders
+icon/*.ai
+
+# Local development only
+native/vm-test/auto/
+CLAUDE.md
+native/.run/

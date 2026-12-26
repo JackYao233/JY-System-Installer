@@ -1,0 +1,25 @@
+{
+  "status": "metadata_read",
+  "payload": "sources/install.wim",
+  "payload_bytes": 8395581407,
+  "boot_wim_bytes": 1235951090,
+  "boot_files": [
+    "efi/boot/bootx64.efi",
+    "boot/etfsboot.com"
+  ],
+  "os_version": "10.0.26200.7462",
+  "architecture": "x64",
+  "image_index": 1,
+  "integrity_verified": false,
+  "note": "已读取 WIM 自述元数据；未验证文件完整性、系统实际内容或可启动性。",
+  "images": [
+    {
+      "index": 1,
+      "name": "ZFY OS Alpha",
+      "architecture": "x64",
+      "version": "10.0.26200.7462",
+      "edition": "ProfessionalWorkstation",
+      "expanded_bytes": 29169695110
+    }
+  ]
+}
