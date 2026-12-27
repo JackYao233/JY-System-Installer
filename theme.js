@@ -48,7 +48,7 @@
       });
       controls.append(button);
     });
-    document.body.append(controls);
+    document.getElementById('links').append(controls);
     new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ['lang'] });
     apply();
   });

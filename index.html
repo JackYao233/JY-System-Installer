@@ -6,18 +6,18 @@
 <title>JY System Installer · Windows 系统安装工具</title>
 <meta name="description" content="从 Windows 中选择 ISO，预览双系统、覆盖重装和移动硬盘安装方案。开发中，仅限隔离虚拟机测试。">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="site.css?v=2">
-<script src="theme.js"></script>
-<script defer src="site.js"></script>
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="theme.css?v=3">
+<link rel="stylesheet" href="site.css?v=3">
+<script src="theme.js?v=3"></script>
+<script defer src="site.js?v=3"></script>
 </head>
 <body id="top">
 <header class="header"><div class="nav wrap">
 <a class="brand" href="#top"><img src="brand.png" width="52" height="52" alt=""><span>JY <b>System Installer</b></span></a>
 <button class="menu-toggle" aria-controls="links" aria-expanded="false" data-en="Menu">菜单</button>
 <nav id="links">
-<a href="#features" data-en="Features">功能</a>
+<a href="#features" data-en="Preview">安装演示</a>
 <a href="#progress" data-en="Testing">验证进度</a>
 <a href="#faq" data-en="FAQ">常见问题</a>
 <a href="https://jackyao233.github.io/JY-Sysprep/">JY Sysprep ↗</a>
@@ -27,22 +27,24 @@
 <button class="language">EN</button>
 </div></header>
 <main>
-<section class="hero wrap">
-<div class="hero-copy">
-<div class="tag" data-en="In development · VM testing only">开发中 · 仅限虚拟机测试</div>
-<h1><span data-en="Install Windows">安装 Windows，</span><span data-en="with a dry run first.">先演练，再动手。</span></h1>
-<p class="hero-lead" data-en="Choose an ISO in Windows and preview which partitions will change. Keep your current system, reinstall it, or set up a portable drive.">直接在 Windows 里选择 ISO，先看清哪些分区会被改动，再决定是保留原系统、覆盖重装，还是安装到移动硬盘。</p>
-<div class="hero-actions">
-<a class="button primary" href="https://github.com/JackYao233/JY-System-Installer/archive/refs/heads/main.zip"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-en="Download source">下载源码</span></a>
-<a class="button secondary" href="#progress" data-en="Test results →">查看验证进度 →</a>
-</div>
-<p class="note" data-en="Default builds only run checks. Do not install on physical hardware.">默认构建仅支持演练。请勿在实体机上执行安装。</p>
-</div>
-<div class="product-stage">
-<div class="stage-grid"></div>
-<div class="product-window">
-<div class="window-title"><img src="icon.png" alt="" width="18" height="18">JY System Installer<span class="window-controls" aria-hidden="true">−　 □　 ×</span></div>
-<div class="demo-tabs">
+
+<section class="opening">
+<div class="wrap">
+<figure class="assembly">
+<img src="stack.svg" alt="" width="1020" height="410" fetchpriority="high">
+<figcaption><span data-en="ISO image">ISO 镜像</span><span data-en="Target partition">目标分区</span><span data-en="Virtual disk">虚拟磁盘</span></figcaption>
+</figure>
+<div class="intro">
+<h1 class="ts-title"><span data-en="Install Windows">安装 Windows</span><span data-en="with a dry run">先演练，再写入</span></h1>
+<div><p data-en="Choose an ISO in Windows and see which partitions will be erased. The default build only runs checks. Test in an isolated VM only.">在 Windows 里选择 ISO，先看清哪些分区会被清空。默认构建仅支持演练，开发阶段仅限隔离虚拟机测试。</p>
+<div class="actions"><a class="ts-button" href="https://github.com/JackYao233/JY-System-Installer/archive/refs/heads/main.zip"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-en="Download source">下载源码</span></a>
+<a class="jump" href="#features" data-en="Explore scenarios">查看安装演示</a></div></div>
+</div></div></section>
+<section class="wrap split scenarios" id="features">
+<div><h2 data-en="What stays on the disk?">哪些数据会保留？</h2>
+<p data-en="Compare three examples. The preview never accesses your disk.">切换三种安装方案，对比保留和清空的范围。这里使用示例数据，不会访问你的磁盘。</p>
+<a class="text-link" href="#progress" data-en="View test results">查看验证进度</a></div>
+<div class="simulation"><div class="demo-tabs">
 <button aria-pressed="true" data-en="Dual boot">双系统</button>
 <button aria-pressed="false" data-en="Reinstall">覆盖重装</button>
 <button aria-pressed="false" data-en="USB drive">移动硬盘</button>
@@ -58,23 +60,21 @@
 <p id="impact">保留 C 盘，清空 D 盘并安装新系统。启动时可以选择系统。</p>
 </div>
 <div class="demo-bottom"><span data-en="Illustration only · No disk access">方案示意 · 不会访问磁盘</span><span data-en="UEFI boot">UEFI 启动</span></div>
-</div></div>
-</section>
-<div class="spec-strip"><div class="spec-inner wrap">
-<div><b>ISO / WIM / ESD / SWM</b><span data-en="Images">镜像格式</span></div>
-<div><b>x86 / x64</b><span data-en="Architectures">系统架构</span></div>
-<div><b>UEFI / BIOS</b><span data-en="Boot modes">启动方式</span></div>
-</div></div>
-<section class="section wrap" id="features">
-<span class="eyebrow">WORKFLOW</span>
-<h2 data-en="What does a dry run check?">演练会检查什么？</h2>
-<div class="features-grid">
-<article class="feature"><b class="feature-icon">01</b><h3 data-en="Read the image">读取安装镜像</h3><p data-en="Mount an ISO read-only or select a WIM, ESD or split SWM file. The installer lists bootable editions and checks the image with SHA-256.">只读挂载原版或定制 ISO，也可以直接选 WIM、ESD 或分卷 SWM。安装器会列出能启动的版本，并计算镜像的 SHA-256 校验值。</p></article>
-<article class="feature"><b class="feature-icon">02</b><h3 data-en="Check the destination">检查目标分区</h3><p data-en="Check firmware, partition style, free space and BitLocker status. A locked target stops the process before installation.">核对固件、分区类型、可用空间和 BitLocker 状态。如果目标分区仍被锁定，安装器会停下来说明原因。</p></article>
-<article class="feature"><b class="feature-icon">03</b><h3 data-en="Verify the plan">核对安装任务</h3><p data-en="A successful dry run produces a confirmation code. Write-enabled builds check the partition identity again before formatting and stop if it has changed.">演练通过后生成任务确认码。启用写入的构建会在格式化前再次核对分区身份，发现变化就停止，避免仅凭盘符判断。</p></article>
+<p id="scope" aria-live="polite"></p></div></section>
+<section class="formats"><div class="wrap split">
+<div><h2 data-en="Choose an image">选择安装镜像</h2><p data-en="Open an original or customized ISO, or select the image file directly. For split images, keep all parts together and select the first one.">可选微软原版或定制 ISO，也能直接选择镜像文件。使用分卷镜像时，把所有分卷放在同一个文件夹，选择第一卷。</p></div>
+<dl><dt data-en="Disc image">光盘镜像</dt><dd>ISO</dd><dt data-en="Windows image">系统镜像</dt><dd>WIM / ESD</dd><dt data-en="Split image">分卷镜像</dt><dd>SWM</dd></dl>
 </div></section>
-<section class="section compatibility" id="progress"><div class="compatibility-layout wrap"><div>
-<span class="eyebrow">VMWARE</span><h2 data-en="Test results">验证进度</h2>
+<section class="wrap split checks"><div><h2 data-en="Before a single write">写入前的检查</h2><p data-en="A drive letter can change after a restart. The installer checks the partition identity again before formatting.">重启后，盘符可能变化。即使目标盘还叫 D 盘，安装器也会再次确认它是不是演练时选中的分区。</p></div><div class="checklist">
+<article class="feature"><h3 data-en="Read the image">读取安装镜像</h3><p data-en="Mount an ISO read-only or select a WIM, ESD or split SWM file. The installer lists bootable editions and checks the image with SHA-256.">只读挂载原版或定制 ISO，也可以直接选 WIM、ESD 或分卷 SWM。安装器会列出能启动的版本，并计算镜像的 SHA-256 校验值。</p></article>
+<article class="feature"><h3 data-en="Check the destination">检查目标分区</h3><p data-en="Check firmware, partition style, free space and BitLocker status. A locked target stops the process before installation.">核对固件、分区类型、可用空间和 BitLocker 状态。如果目标分区仍被锁定，安装器会停下来说明原因。</p></article>
+<article class="feature"><h3 data-en="Verify the plan">核对安装任务</h3><p data-en="A successful dry run produces a confirmation code. Write-enabled builds check the partition identity again before formatting and stop if it has changed.">演练通过后生成任务确认码。启用写入的构建会在格式化前再次核对分区身份，发现变化就停止，避免仅凭盘符判断。</p></article>
+</div></section>
+<section class="architecture"><div class="wrap split">
+<div><h2 data-en="Boot compatibility">启动兼容性</h2><p data-en="On a combined x86 and x64 ISO, the installer only lists editions the machine can boot. Portable installations target x64 UEFI.">一张 ISO 里同时有 32 位和 64 位系统时，安装器只列出本机能启动的版本。移动硬盘方案面向 x64 UEFI 环境。</p></div>
+<dl><dt data-en="Architecture">系统架构</dt><dd>x86 / x64</dd><dt data-en="Boot mode">启动方式</dt><dd>UEFI / BIOS</dd></dl>
+</div></section><section class="section compatibility" id="progress"><div class="split wrap"><div>
+<h2 data-en="Test results">验证进度</h2>
 <p data-en="Tests used isolated virtual machines and disposable virtual disks. Physical PCs and USB drives remain untested. Never pass a physical disk through to the VM.">目前仅在隔离的虚拟机中使用可丢弃的虚拟磁盘验证。实体机和真实 USB 硬盘尚未测试，请勿直通物理磁盘。</p>
 <a class="text-link" href="https://github.com/JackYao233/JY-System-Installer/blob/main/native/vm-test/README.md" data-en="VM testing guide ↗">虚拟机测试说明 ↗</a>
 </div><div class="system-matrix">
@@ -85,11 +85,15 @@
 <li data-en="Install to a virtual USB drive and boot it in another x64 UEFI virtual machine.">安装到虚拟 USB 硬盘，并换到另一台 x64 UEFI 虚拟机启动。</li></ul>
 <a class="text-link" href="https://github.com/JackYao233/JY-System-Installer#readme" data-en="Full test matrix and build instructions ↗">完整验证记录与构建说明 ↗</a>
 </div></div></section>
-<section class="section wrap faq-section" id="faq"><h2 data-en="FAQ">常见问题</h2><div class="faq-list">
+<section class="wrap split faq-section" id="faq"><h2 data-en="FAQ">常见问题</h2><div class="faq-list">
 <details><summary data-en="Is there a ready-to-run installer?">有可以直接运行的安装包吗？</summary><p data-en="Only source code is available. Building requires CMake 3.20 or later and MinGW-w64 with C++17 support. The default build is limited to dry runs.">目前提供源码下载。构建需要 CMake 3.20 或更高版本，以及支持 C++17 的 MinGW-w64。默认构建只能演练。</p></details>
 <details><summary data-en="Does a dry run erase data?">演练会清空数据吗？</summary><p data-en="A dry run does not write to the target partition. An actual installation formats the selected partition. Portable mode erases the entire selected USB disk.">演练不会写入目标分区。实际安装会格式化所选分区，移动硬盘模式会清空选中的整块 USB 硬盘。</p></details>
 <details><summary data-en="What if the VM shows 0xc000000e?">虚拟机启动报错 0xc000000e 怎么办？</summary><p data-en="When Windows is installed on a second drive, try disabling Fast Boot in the VM firmware. This workaround has only been tested in VMware.">新系统位于另一块硬盘时，可尝试关闭虚拟机固件中的 Fast Boot。这个方法仅在 VMware 中验证过。</p></details>
 </div></section>
-</main>
+
+
+<section class="source"><div class="wrap split"><h2 data-en="Build from source">从源码构建</h2>
+<div><p data-en="Windows 10/11 x64, CMake 3.20+ and MinGW-w64 with C++17 support. The default build is for dry runs only. Do not install on physical hardware.">使用 Windows 10/11 x64、CMake 3.20 以上版本和支持 C++17 的 MinGW-w64。默认构建仅供演练，请勿在实体机上执行安装。</p><div class="actions"><a class="ts-button" href="https://github.com/JackYao233/JY-System-Installer/archive/refs/heads/main.zip"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-en="Download source">下载源码</span></a>
+<a class="jump" href="https://github.com/JackYao233/JY-System-Installer#readme" data-en="Build guide">构建说明</a></div></div></div></section></main>
 <footer class="footer"><div class="wrap footer-top"><b>JY System Installer</b><a href="https://github.com/JackYao233/JY-System-Installer">GitHub ↗</a><a href="https://jackyao233.github.io/JY-Sysprep/"><span data-en="Related project">友情链接</span> · JY Sysprep ↗</a><a href="https://jackyao233.github.io/JYPE/">JYPE ↗</a><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></div></footer>
 </body></html>

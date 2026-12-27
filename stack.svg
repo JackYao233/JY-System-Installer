@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1020 410" fill="none">
+<defs>
+ <linearGradient id="metal"><stop stop-color="#7e91aa"/><stop offset=".025" stop-color="#eaf1fa"/><stop offset=".32" stop-color="#a9b9ce"/><stop offset=".485" stop-color="#f8fdff"/><stop offset=".51" stop-color="#91a2b8"/><stop offset=".95" stop-color="#526582"/><stop offset="1" stop-color="#becde1"/></linearGradient>
+ <linearGradient id="lid" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#c3d1e5"/><stop offset="1" stop-color="#f4f9ff"/></linearGradient>
+ <linearGradient id="rim"><stop stop-color="#298aff"/><stop offset=".46" stop-color="#0757ea"/><stop offset=".5" stop-color="#53cfff"/><stop offset=".54" stop-color="#0042d7"/><stop offset="1" stop-color="#062b9b"/></linearGradient>
+ <linearGradient id="glass" x2=".95" y2=".6"><stop stop-color="#0a52ec"/><stop offset=".5" stop-color="#218bff"/><stop offset=".78" stop-color="#0059ff"/><stop offset="1" stop-color="#1435bc"/></linearGradient>
+ <linearGradient id="disc" x2=".85" y2=".6"><stop stop-color="#819cb9"/><stop offset=".23" stop-color="#fafcff"/><stop offset=".35" stop-color="#bbd1ff"/><stop offset=".48" stop-color="#6e82a7"/><stop offset=".63" stop-color="#c9ddf8"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#8ea6c9"/></linearGradient>
+ <linearGradient id="ray" x2="0" y2="1"><stop stop-color="#859bff"/><stop offset=".2" stop-color="#63f1ff"/><stop offset=".45" stop-color="#fff"/><stop offset=".68" stop-color="#fff8bb"/><stop offset="1" stop-color="#f5b3ed"/></linearGradient>
+ <pattern id="pins" width="8" height="18" patternUnits="userSpaceOnUse"><rect width="5" height="18" fill="#ffc968"/></pattern>
+ <filter id="blur" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="soft" x="-50%" y="-70%" width="200%" height="240%"><feGaussianBlur stdDeviation="5"/></filter>
+ <rect id="plate" x="-176" y="-176" width="352" height="352" rx="28" transform="matrix(1 .372 -1 .372 510 0)"/>
+ <g id="screw"><circle r="10" fill="#778ba6"/><circle cy="1" r="8" fill="#dce5ef"/><path d="M-5 0H5M0 -5V5" stroke="#62758e" stroke-width="2.5"/></g>
+ <g id="flare"><path d="M0 0L-198 -67A209 209 0 0 0-198 67Z" fill="url(#ray)"/><path d="M0 0L-151 -144A209 209 0 0 0-201 -57Z" fill="white" opacity=".64"/></g>
+</defs>
+<use xlink:href="#plate" y="273" fill="#264e92" opacity=".34" filter="url(#blur)"/>
+<path d="M174 223v28q0 8 16 14l292 109q28 10 56 0l292-109q16-6 16-14v-28Z" fill="url(#metal)"/>
+<use xlink:href="#plate" y="229" fill="#253750"/>
+<use xlink:href="#plate" y="224" fill="url(#lid)" stroke="white" stroke-width="2"/>
+<g transform="matrix(1 .372 -1 .372 510 224)">
+ <rect x="-140" y="-140" width="280" height="280" rx="18" stroke="#93a7c3" stroke-width="2"/>
+ <use xlink:href="#screw" x="-147" y="147"/><use xlink:href="#screw" x="147" y="147"/>
+ <use xlink:href="#screw" x="147" y="-147"/>
+</g>
+<g transform="matrix(1 -.372 0 1 586 334)">
+ <rect x="-6" width="183" height="21" rx="4" fill="#11243e"/>
+ <path d="M0 5H112V15H0ZM128 5H170V15H128Z" fill="url(#pins)"/>
+</g>
+<g transform="matrix(1 .372 0 1 226 274)" stroke="#324563" stroke-width="4" stroke-linecap="round"><path d="M0 0h8m8 0h8m8 0h8m8 0h8m8 0h8"/><path d="M189 0h24" stroke="#0060ff"/></g>
+<use xlink:href="#plate" y="200" fill="#1245b1" opacity=".36" filter="url(#blur)"/>
+<path d="M174 174v13q0 8 16 14l292 109q28 10 56 0l292-109q16-6 16-14v-13Z" fill="url(#rim)"/>
+<use xlink:href="#plate" y="174" fill="url(#glass)" stroke="#9beaff" stroke-width="2"/>
+<g transform="matrix(1 .372 -1 .372 510 174)" stroke="#e4fbff">
+ <rect x="-161" y="-161" width="322" height="322" rx="18" stroke-opacity=".52"/>
+ <path d="M10 -160V160M17 -160V160" stroke-width="2"/>
+ <path d="M8 159H-144Q-159 159-159 143V-144Q-159-159-144-159H8Z" fill="#9cf0ff" opacity=".4"/>
+ <g fill="white" stroke="none" font-family="Segoe UI, sans-serif" font-size="25" font-weight="600"><text x="-138" y="135">C:</text><text x="39" y="135">D:</text></g>
+</g>
+<ellipse cx="512" cy="166" rx="206" ry="77" fill="#001674" opacity=".56" filter="url(#blur)"/>
+<g transform="translate(510 93) scale(1 .372)">
+ <circle cy="13" r="209" fill="#5c7295"/><circle cy="8" r="209" fill="#d4e5ff"/>
+ <circle r="209" fill="url(#disc)" stroke="#fff" stroke-width="4"/>
+ <g opacity=".78" filter="url(#soft)"><use xlink:href="#flare" transform="rotate(12)"/><use xlink:href="#flare" transform="rotate(192)"/></g>
+ <g stroke="white" opacity=".6"><circle r="204"/><circle r="198"/><circle r="186"/><circle r="181"/><circle r="173"/><circle r="168"/><circle r="161"/><circle r="154"/><circle r="148"/><circle r="142"/><circle r="135"/><circle r="128"/><circle r="121"/><circle r="113"/><circle r="105"/><circle r="96"/><circle r="81"/></g>
+ <circle r="64" fill="#b6d2fb" stroke="#758db7" stroke-width="4"/><circle r="57" stroke="#fff" stroke-width="3"/><circle r="39" fill="url(#disc)"/><circle r="28" fill="#1643a2" stroke="white" stroke-width="3"/><ellipse cy="6" rx="26" ry="21" fill="#2983fe"/>
+</g>
+</svg>
